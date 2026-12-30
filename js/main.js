@@ -1,4 +1,4 @@
-const WEDDING_DATE = new Date('2026-11-18T14:00:00+08:00');
+const WEDDING_DATE = new Date('2027-02-03T14:00:00+08:00');
 
 function initCountdown() {
   const root = document.getElementById('countdown');
@@ -99,14 +99,143 @@ function initAnimations() {
   });
 }
 
-function initRSVPPlaceholder() {
+const RSVP_API_URL = 'https://script.google.com/macros/s/AKfycbxmyLPrhU5BjFAMdIgpPO80_A998pyxNLZKTItqqJ3ZFL1fJemsbNpc5l264NvOAJFFeA/exec';
+
+function rsvpJsonp(params) {
+  return new Promise((resolve, reject) => {
+    const callbackName = `__weddingRsvp_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const script = document.createElement('script');
+    const query = new URLSearchParams({ ...params, callback: callbackName });
+    let settled = false;
+
+    const cleanup = () => {
+      if (script.parentNode) script.parentNode.removeChild(script);
+      try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+      clearTimeout(timeout);
+    };
+
+    const timeout = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(new Error('The RSVP service did not respond. Please try again.'));
+    }, 15000);
+
+    window[callbackName] = data => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(new Error('Could not connect to the RSVP service. Please try again.'));
+    };
+
+    script.src = `${RSVP_API_URL}?${query.toString()}`;
+    document.head.appendChild(script);
+  });
+}
+
+function initRSVP() {
   const form = document.getElementById('rsvp-form');
-  if (!form) return;
-  form.addEventListener('submit', event => {
+  const nameInput = document.getElementById('guest-name');
+  const submitButton = document.getElementById('rsvp-submit');
+  const message = document.getElementById('rsvp-message');
+  const responseArea = document.getElementById('rsvp-response');
+  if (!form || !nameInput || !submitButton || !message || !responseArea) return;
+
+  let activeSubmissionId = null;
+  let requestInProgress = false;
+
+  const setMessage = (text, isError = false) => {
+    message.textContent = text;
+    message.style.color = isError ? '#9b3d36' : '';
+  };
+
+  const makeResponseButton = (label, response) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.style.cssText = 'margin:18px 18px 0 0;padding:14px 20px;border:1px solid #14283d;background:transparent;color:#14283d;font:600 .62rem Montserrat,sans-serif;letter-spacing:.12em;cursor:pointer;';
+    button.addEventListener('click', () => submitAttendance(response, button));
+    return button;
+  };
+
+  async function submitAttendance(response, clickedButton) {
+    if (!activeSubmissionId || requestInProgress) return;
+    requestInProgress = true;
+    responseArea.querySelectorAll('button').forEach(button => { button.disabled = true; });
+    setMessage('Recording your response…');
+
+    try {
+      const result = await rsvpJsonp({
+        action: 'confirm',
+        submissionId: activeSubmissionId,
+        response
+      });
+
+      if (!result || !result.success) {
+        throw new Error(result?.message || 'Your response could not be recorded.');
+      }
+
+      responseArea.replaceChildren();
+      setMessage(response === 'Attending'
+        ? 'Thank you. Your attendance has been confirmed.'
+        : 'Thank you. Your response has been recorded.');
+      activeSubmissionId = null;
+    } catch (error) {
+      setMessage(error.message || 'Something went wrong. Please try again.', true);
+      responseArea.querySelectorAll('button').forEach(button => { button.disabled = false; });
+    } finally {
+      requestInProgress = false;
+    }
+  }
+
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const name = new FormData(form).get('guest-name')?.trim();
-    if (!name) return;
-    alert(`RSVP lookup is not connected yet. We received: ${name}`);
+    if (requestInProgress) return;
+
+    const name = nameInput.value.trim().replace(/\s+/g, ' ');
+    if (!name) {
+      nameInput.focus();
+      setMessage('Please enter your full name.', true);
+      return;
+    }
+
+    requestInProgress = true;
+    activeSubmissionId = null;
+    responseArea.replaceChildren();
+    responseArea.hidden = true;
+    submitButton.disabled = true;
+    submitButton.textContent = 'CHECKING…';
+    setMessage('Checking the guest list…');
+
+    try {
+      const result = await rsvpJsonp({ action: 'lookup', name });
+      if (!result || !result.success) {
+        throw new Error(result?.message || 'We could not check your name. Please try again.');
+      }
+
+      if (result.matchStatus === 'Matched' && result.submissionId) {
+        activeSubmissionId = result.submissionId;
+        setMessage(`Welcome, ${result.matchedGuest}. Please confirm your attendance below.`);
+        responseArea.hidden = false;
+        responseArea.appendChild(makeResponseButton('YES, I’LL BE THERE', 'Attending'));
+        responseArea.appendChild(makeResponseButton('SORRY, I CAN’T ATTEND', 'Declined'));
+      } else {
+        setMessage('Thank you. Your name has been submitted for review by the wedding organizers. If you believe this is a mistake, please check the spelling and try again.', true);
+      }
+    } catch (error) {
+      setMessage(error.message || 'Something went wrong. Please try again.', true);
+    } finally {
+      requestInProgress = false;
+      submitButton.disabled = false;
+      submitButton.textContent = 'FIND MY NAME';
+    }
   });
 }
 
@@ -114,6 +243,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountdown();
   initMenu();
   initPlaceholderImages();
-  initRSVPPlaceholder();
+  initRSVP();
   initAnimations();
 });

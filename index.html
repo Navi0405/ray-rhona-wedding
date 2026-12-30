@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#001834">
-  <meta name="description" content="John Ray Respende and Rhona Paula Atangan are getting married on November 18, 2026.">
+  <meta name="description" content="John Ray Respende and Rhona Paula Atangan are getting married on February 3, 2027.">
   <title>John Ray & Rhona Paula | Wedding</title>
 
   <!-- Elegant editorial typography -->
@@ -44,7 +44,7 @@
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader__monogram">J <span>&</span> R</div>
     <div class="preloader__line"></div>
-    <div class="preloader__date">18 · 11 · 2026</div>
+    <div class="preloader__date">03 · 02 · 2027</div>
   </div>
 
 
@@ -240,7 +240,7 @@
     <div class="details__heading">
 
       <p class="eyebrow reveal">
-        NOVEMBER 18, 2026
+        FEBRUARY 3, 2027
       </p>
 
       <h2 class="display reveal">
@@ -732,31 +732,33 @@
 
       <div class="entourage__featured">
 
-        <div class="entourage__featured-person">
-          <p class="entourage__label">
-            BEST MAN
-          </p>
+        <article class="entourage__featured-person entourage__featured-person--best-man">
+          <img
+            class="entourage__featured-photo"
+            src="assets/images/best-man.webp"
+            alt="John Ivan Respende, Best Man"
+            loading="lazy"
+            decoding="async"
+          >
+          <p class="entourage__label">BEST MAN</p>
+          <h4>John Ivan Respende</h4>
+        </article>
 
-          <h4>
-            John Ivan Respende
-          </h4>
-        </div>
-
-
-        <div class="entourage__featured-divider">
+        <div class="entourage__featured-divider" aria-hidden="true">
           <span>&amp;</span>
         </div>
 
-
-        <div class="entourage__featured-person">
-          <p class="entourage__label">
-            MAID OF HONOR
-          </p>
-
-          <h4>
-            Kimberly Benedicto
-          </h4>
-        </div>
+        <article class="entourage__featured-person entourage__featured-person--maid-of-honor">
+          <img
+            class="entourage__featured-photo"
+            src="assets/images/maid-of-honor.webp"
+            alt="Kimberly Benedicto, Maid of Honor"
+            loading="lazy"
+            decoding="async"
+          >
+          <p class="entourage__label">MAID OF HONOR</p>
+          <h4>Kimberly Benedicto</h4>
+        </article>
 
       </div>
 
@@ -785,8 +787,8 @@
 
           <ol class="entourage__list">
 
+            <li>Darren Lat</li>
             <li>Aldrin Ramos</li>
-            <li>Victor Vocalan</li>
             <li>Jeremiah De Leon</li>
             <li>Joebert Ternida</li>
             <li>Guillermo Respende III</li>
@@ -984,61 +986,7 @@
 
     </section>
 
-
-    <!-- =======================================
-         VIDEO
-    ======================================== -->
-    <section class="video-section section-navy">
-
-      <div class="container video-section__inner">
-
-        <div class="section-kicker section-kicker--light reveal">
-          06 / IN MOTION
-        </div>
-
-        <p class="eyebrow reveal">
-          A MOMENT TO REMEMBER
-        </p>
-
-        <h2 class="display reveal">
-          Our story,
-          <br>
-          <em>in motion.</em>
-        </h2>
-
-
-        <div class="video-placeholder reveal">
-
-          <!--
-            OPTIONAL VIDEO POSTER IMAGE
-
-            Later, we can add something like:
-
-            <img
-              class="video-placeholder__image"
-              src="assets/images/video-cover.webp"
-              alt="John Ray and Rhona Paula pre-wedding video"
-            >
-          -->
-
-          <div class="video-placeholder__play">
-            ▶
-          </div>
-
-          <span>
-            PRE-WEDDING VIDEO
-            <br>
-            <small>Coming soon</small>
-          </span>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =======================================
+<!-- =======================================
          Q + A
     ======================================== -->
     <section
@@ -1049,7 +997,7 @@
       <div class="container qa__grid">
 
         <div class="section-kicker reveal">
-          07 / Q + A
+          06 / Q + A
         </div>
 
         <div class="qa__content">
@@ -1069,7 +1017,7 @@
             <details class="qa-item reveal" open>
               <summary>When is the wedding?</summary>
               <div class="qa-item__answer">
-                <p>November 18, 2026 at 2:00 PM.</p>
+                <p>February 3, 2027 at 2:00 PM.</p>
               </div>
             </details>
 
@@ -1133,7 +1081,7 @@
       <div class="container rsvp__grid">
 
         <div class="section-kicker reveal">
-          08 / RSVP
+          07 / RSVP
         </div>
 
         <div>
@@ -1143,46 +1091,33 @@
           </p>
 
           <h2 class="display display--dark reveal">
-            Find your
+            Confirm your
             <br>
-            <em>invitation.</em>
+            <em>attendance.</em>
           </h2>
 
           <p class="body-copy reveal">
-            Please enter the full name used on your invitation. Your invitation will show the guests included in your party and allow you to confirm attendance.
+            Please enter your full name as it appears on the guest list. If your name cannot be matched, your submission will still be recorded for the couple to review.
           </p>
 
-
-          <form
-            class="rsvp-form reveal"
-            id="rsvp-form"
-          >
-
-            <label for="guest-name">
-              Full Name
-            </label>
-
+          <form class="rsvp-form reveal" id="rsvp-form">
+            <label for="guest-name">Full Name</label>
             <div class="input-row">
-
               <input
                 id="guest-name"
                 name="guest-name"
                 type="text"
                 autocomplete="name"
                 placeholder="Enter your full name"
+                maxlength="120"
                 required
               >
-
-              <button type="submit">
-                FIND INVITATION
-              </button>
-
+              <button id="rsvp-submit" type="submit">FIND MY NAME</button>
             </div>
-
-            <p class="form-note">
-              RSVP functionality will be connected once the guest list and invitation groups are finalized.
+            <p class="form-note" id="rsvp-message" role="status" aria-live="polite">
+              Please submit your name to continue.
             </p>
-
+            <div id="rsvp-response" hidden aria-live="polite"></div>
           </form>
 
         </div>
@@ -1211,7 +1146,7 @@
         </h2>
 
         <p class="closing__date reveal">
-          18 · 11 · 2026
+          03 · 02 · 2027
         </p>
 
       </div>
@@ -1228,7 +1163,7 @@
   <footer class="site-footer">
 
     <p>
-      JOHN RAY &amp; RHONA PAULA · 2026
+      JOHN RAY &amp; RHONA PAULA · 2027
     </p>
 
   </footer>
